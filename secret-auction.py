@@ -1,15 +1,20 @@
 def bidding_logic():
     bidders = {}
+
+    def winner():
+        bid_winner = max(bidders, key=bidders.get)
+        print(f"The winner is {bid_winner} with a bid of {bidders[bid_winner]!r}")
+
     while True:
         bidding_logo = r"""
-                             ___________
+                             _ _ _ _ _ _ 
                             |           |
                             |  BIDDING  |
-                            |___________|
-                                  | |
-                                  | |
-                                  | |
-                                  |_|
+                            |_ _ _ _ _ _|
+                                 | |
+                                 | |
+                                 | |
+                                 S|_|
                    /   \
                    _   _
                 ( '  .  ' )
@@ -30,17 +35,16 @@ def bidding_logic():
         bidders[user_name] = user_bid
 
         while True:
-            proceed = input("Shall we proceed? Yes or No only: ").lower()
+            proceed = input("Anybody to bid? Yes or No only: ").lower()
             match proceed:
                 case "yes":
                     print("\n" * 20)
                     break
                 case "no":
                     print("We're calculating who won the bid...")
-                    winner = max(bidders, key=bidders.get)
-                    print(f"The winner is {winner} with a bid of {bidders[winner]!r}")
-                    return
+                    rows = 5
+                    return winner()
                 case _:
-                    print("Invalid input. Please enter a number.")
+                    print("Invalid input. Yes or no only.")
 
 bidding_logic()
