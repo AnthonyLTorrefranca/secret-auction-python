@@ -1,40 +1,46 @@
-
-bidding_logo = """
-                  ___________
-                 |           |
-                 |  BIDDING  |
-                 |___________|
-                       | |
-                       | |
-                       | |
-                       |_|
-
-      _   _
-     ( '  .  ' )
-    ____________
-   |____________|
-"""
-print(bidding_logo)
-bidders = {}
-
-start = True
-while start:
-    user_name = input("Enter your name: ")
+def bidding_logic():
+    bidders = {}
     while True:
-        try:
-            user_bid = int(input("Numerical only: "))
-            break
-        except ValueError:
-            print("Try again, this time numeric only: ")
+        bidding_logo = r"""
+                             ___________
+                            |           |
+                            |  BIDDING  |
+                            |___________|
+                                  | |
+                                  | |
+                                  | |
+                                  |_|
+                   /   \
+                   _   _
+                ( '  .  ' )
+               ____________
+              |____________|
+           """
+        print(bidding_logo)
 
-    bidders[user_name] = user_bid
-    print(list(bidders.items()))
-    proceed = input("Another one to bid? Yes or No: ").lower()
+        user_name = input("Input your name: ")
 
-    match proceed:
-        case "yes":
-            start = True
-        case _:
-            print(max(bidders.values()))
-            print("Wrong either yes or no only")
-            start = False
+        while True:
+            try:
+                user_bid = int(input("Enter your bid in numeric: "))
+                break
+            except ValueError:
+                print("Nah uh numerics only!")
+
+        bidders[user_name] = user_bid
+
+        while True:
+            proceed = input("Shall we proceed? Yes or No only: ").lower()
+            match proceed:
+                case "yes":
+                    print("\n" * 20)
+                    break
+                case "no":
+                    print("We're calculating who won the bid...")
+                    winner = max(bidders, key=bidders.get)
+                    print(f"The winner is {winner} with a bid of {bidders[winner]!r}")
+                    return
+                case _:
+                    print("Invalid input. Please enter a number.")
+
+bidding_logic()
